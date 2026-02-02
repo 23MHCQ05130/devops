@@ -1,0 +1,28 @@
+const express = require("express");
+const app = express();
+const mongoose = require("mongoose");
+
+mongoose.connect("mongodb://localhost:27017/devopscse");
+
+let cse1 = mongoose.Schema({
+  _id: Number,
+  name: String,
+  branch: String,
+  college: String,
+  marks: Number,
+});
+
+let csem1 = new mongoose.model("cserocks", cse1, "devopsmarks");
+
+app.get("/data/:id", async (req, res) => {
+  id = req.params.id;
+  csem1.findOne({ _id: id }).then((data) => res.send(data));
+});
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "Welcome to CSE",
+  });
+});
+
+module.exports = app;
